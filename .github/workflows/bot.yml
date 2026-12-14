@@ -37,6 +37,15 @@ jobs:
         with:
           node-version: 20
 
+      # اگر secret نباشد، خطای روشن بدهد — نه "No CLI access token found".
+      - name: بررسی توکن
+        run: |
+          if [ -z "$TGCLOUD_TOKEN" ]; then
+            echo "::error title=توکن پیدا نشد::TGCLOUD_TOKEN خالی است. Settings ← Secrets and variables ← Actions ← Repository secrets: ردیفی با نام دقیق TGCLOUD_TOKEN (نه در تب Variables)."
+            exit 1
+          fi
+          echo "توکن موجود است: ${#TGCLOUD_TOKEN} نویسه."
+
       - name: نصب CLI
         run: npm install --no-audit --no-fund
 
