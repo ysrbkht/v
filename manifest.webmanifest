@@ -1,0 +1,16 @@
+{
+  "name": "لغتنامه عربی-فارسی",
+  "short_name": "لغتنامه",
+  "description": "دفتر لغات شخصی عربی-فارسی با مرور فلش‌کارت و تکرار فاصله‌دار",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ea",
+  "theme_color": "#17234f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
