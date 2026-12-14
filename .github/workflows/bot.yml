@@ -1,0 +1,58 @@
+name: Bot (Telegram Serverless)
+
+# هر تغییری در پوشه‌ی bot/ که به main برسد، خودش روی سرور تلگرام منتشر می‌شود.
+# لازم نیست کامپیوتر روشن باشد: از گوشی هم می‌شود ربات را به‌روز کرد.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bot/tgcloud/**'
+      - 'bot/package.json'
+      - '.github/workflows/bot.yml'
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: 'ریختن لغات صدی الحیاة در دیتابیس (بی‌خطر و قابل تکرار)'
+        type: boolean
+        default: false
+
+# دو انتشار همزمان با هم نمی‌شوند؛ تلگرام انتشار دوم را رد می‌کند.
+concurrency:
+  group: bot-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bot
+    env:
+      # توکن CLI Access (نه توکن ربات): @BotFather ← ربات ← Serverless ← CLI Access
+      TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: نصب CLI
+        run: npm install --no-audit --no-fund
+
+      - name: انتشار کد
+        run: npx tgcloud push
+
+      - name: جدول‌های دیتابیس
+        run: npx tgcloud migrate --yes
+
+      - name: هماهنگ کردن وبهوک
+        run: npx tgcloud webhook sync
+
+      - name: ریختن لغات (اختیاری)
+        if: ${{ inputs.seed }}
+        run: npx tgcloud run tasks/seed "{}"
+
+      - name: وضعیت پس از انتشار
+        if: always()
+        run: npx tgcloud status
