@@ -1,0 +1,90 @@
+@echo off
+setlocal
+title Lughat Bot - Setup
+cd /d "%~dp0.."
+
+echo.
+echo ============================================================
+echo    Lughat Bot  -  Arabic-Persian Flashcard Bot
+echo    Setup on Telegram Serverless
+echo ============================================================
+echo.
+
+where node >nul 2>nul
+if errorlevel 1 (
+  echo [X] Node.js was not found.
+  echo     Install the LTS version from https://nodejs.org
+  echo     then run this file again.
+  pause
+  exit /b 1
+)
+for /f "tokens=*" %%v in ('node -v') do set NODEVER=%%v
+echo [OK] Node.js %NODEVER%
+echo.
+
+echo [1/7] Installing the tgcloud CLI ...
+call npm install --no-audit --no-fund
+if errorlevel 1 (
+  echo [X] Install failed. Check your internet connection.
+  pause
+  exit /b 1
+)
+echo.
+
+echo [2/7] Log in to Telegram
+echo.
+echo     Get the CLI Access token from:
+echo       @BotFather  --  your bot  --  Serverless  --  CLI Access
+echo     It looks like:  app123456:xxxxxxxx
+echo.
+call npx tgcloud login
+if errorlevel 1 (
+  echo [X] Login failed. Check the token and try again.
+  pause
+  exit /b 1
+)
+echo.
+
+echo [3/7] Checking what is already on the server ...
+call npx tgcloud fetch
+echo.
+
+echo [4/7] Deploying the bot code ...
+call npx tgcloud push
+if errorlevel 1 (
+  echo [X] Deploy failed.
+  pause
+  exit /b 1
+)
+echo.
+
+echo [5/7] Creating the database tables ...
+call npx tgcloud migrate --yes
+if errorlevel 1 (
+  echo [!] Migration finished with warnings. Continuing.
+)
+echo.
+
+set "SEED="
+set /p "SEED=[6/7] Load the Sada al-Hayat vocabulary now? (y/n) [y]: "
+if not defined SEED set "SEED=y"
+if /i "%SEED%"=="y" (
+  echo       This may take one or two minutes.
+  call npx tgcloud run tasks/seed "{}"
+  echo.
+) else (
+  echo       Skipped. Run update.cmd seed later to load it.
+  echo.
+)
+
+echo [7/7] Syncing the webhook ...
+call npx tgcloud webhook sync
+echo.
+
+echo ============================================================
+echo    Done
+echo ============================================================
+echo.
+echo    Now open your bot in Telegram and send /start
+echo.
+pause

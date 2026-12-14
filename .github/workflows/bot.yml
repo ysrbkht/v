@@ -49,6 +49,11 @@ jobs:
       - name: نصب CLI
         run: npm install --no-audit --no-fund
 
+      # CI هر بار از صفر شروع می‌کند، پس باید بداند روی سرور چه چیزی هست.
+      # بدون این، push می‌گوید: this project has never synced with it.
+      - name: دیدن وضعیت سرور
+        run: npx tgcloud fetch
+
       - name: انتشار کد
         run: npx tgcloud push
 

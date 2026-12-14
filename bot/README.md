@@ -24,29 +24,42 @@
 
 ## اجرا
 
-در پوشه‌ی `bot` یک Command Prompt باز کنید (روی پوشه کلیک راست ← Open in Terminal)
-و این یک خط را پیست کنید:
+**با فایل دستور (مثل قبل):**
 
-```bat
-npm install && npx tgcloud login && npx tgcloud push && npx tgcloud migrate --yes && npx tgcloud run tasks/seed "{}" && npx tgcloud webhook sync
-```
+۱. فایل **`setup.txt`** را روی کامپیوتر بیاورید: اگر مخزن را دارید `git pull` بزنید تا
+   `bot\setup.txt` بیاید؛ وگرنه از GitHub دانلودش کنید.
+۲. اسمش را به **`setup.cmd`** عوض کنید — راست‌کلیک ← Rename، فقط `.txt` را پاک کنید.
+۳. دوبار کلیک کنید. همین.
 
-`tgcloud login` توکن CLI Access را می‌پرسد؛ همان یک بار کافی است.
+اسکریپت به ترتیب: نصب CLI ← ورود با توکن ← `fetch` ← `push` ← `migrate` ← پرسیدن درباره‌ی
+ریختن لغات ← `sync` وبهوک. در آخر پنجره باز می‌ماند تا نتیجه را ببینید.
+
+برای هر به‌روز کردن بعدی: **`update.txt`** را یک بار به **`update.cmd`** عوض کنید و هر بار
+دوبار کلیک کنید. `update.cmd seed` یعنی لغات هم ریخته شوند.
 
 | مرحله | کار |
 |---|---|
 | ۱ | نصب `@tgcloud/cli` |
 | ۲ | `tgcloud login` — توکن CLI Access را می‌پرسد، همان را پیست کنید |
-| ۳ | `tgcloud push` — کد ربات را روی تلگرام منتشر می‌کند |
-| ۴ | `tgcloud migrate --yes` — جدول‌های دیتابیس را می‌سازد |
-| ۵ | `tgcloud run tasks/seed` — لغات صدی الحیاة را از CSV می‌خواند و در دیتابیس می‌نشاند |
-| ۶ | `tgcloud webhook sync` — وبهوک را با هندلرها هماهنگ می‌کند |
+| ۳ | `tgcloud fetch` — می‌بیند روی سرور چه هست (اجرای خودکار هم همین را لازم دارد) |
+| ۴ | `tgcloud push` — کد ربات را روی تلگرام منتشر می‌کند |
+| ۵ | `tgcloud migrate --yes` — جدول‌های دیتابیس را می‌سازد |
+| ۶ | `tgcloud run tasks/seed` — لغات صدی الحیاة را از CSV می‌خواند و در دیتابیس می‌نشاند |
+| ۷ | `tgcloud webhook sync` — وبهوک را با هندلرها هماهنگ می‌کند |
+
+**بدون فایل دستور** — در پوشه‌ی `bot` یک Command Prompt باز کنید (راست‌کلیک روی پوشه ←
+Open in Terminal) و این یک خط را پیست کنید:
+
+```bat
+npm install && npx tgcloud login && npx tgcloud fetch && npx tgcloud push && npx tgcloud migrate --yes && npx tgcloud run tasks/seed "{}" && npx tgcloud webhook sync
+```
 
 بعد از تمام شدن، ربات را در تلگرام باز کنید، `/start` بزنید و «شروع مرور» را لمس کنید.
 
-> **چرا دیگر `setup.cmd` نیست؟** نشر وب‌اپ همان مخزن، فایل‌های `cmd` و `bat` را رد می‌کند
-> (خطای `.cmd files can't be published`) و همین باعث می‌شد وب‌اپ بالا نیاید. کار ربات روی
-> سرور تلگرام است، پس هیچ فایلی برای اجرا روی ویندوز لازم نیست — فقط دستورهای بالا.
+> **چرا اسم فایل `setup.cmd` نیست؟** نشر وب‌اپ همین مخزن هر فایل `cmd` و `bat` را رد می‌کند
+> (خطای `.cmd files can't be published`) — حتی داخل پوشه‌ای که نامش با نقطه شروع شود؛
+> همین باعث می‌شد وب‌اپ بالا نیاید. پس اسکریپت با پسوند `txt` در مخزن است و شما یک بار
+> اسمش را عوض می‌کنید. یک نسخه‌ی آماده هم در Artifacts همین چت هست: `setup.cmd`، `update.cmd`.
 
 ## به‌روز کردن از گوشی
 
