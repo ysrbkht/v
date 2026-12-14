@@ -1,0 +1,18 @@
+{
+  "name": "lughat-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ربات فلش‌کارت لغات عربی-فارسی روی Telegram Serverless",
+  "scripts": {
+    "deploy": "npx tgcloud push && npx tgcloud migrate --yes",
+    "seed": "npx tgcloud run tasks/seed \"{}\"",
+    "status": "npx tgcloud status"
+  },
+  "devDependencies": {
+    "@tgcloud/cli": "latest"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
